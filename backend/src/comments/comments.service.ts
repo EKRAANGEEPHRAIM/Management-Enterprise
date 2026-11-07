@@ -15,6 +15,8 @@ export class CommentsService {
     private readonly realtime: RealtimeService,
   ) {}
 
+
+  // create comments
   async create(userId: string, dto: CreateCommentDto) {
     const task = await this.database.task.findUnique({
       where: { id: dto.taskId },
@@ -49,6 +51,7 @@ export class CommentsService {
     return comment;
   }
 
+  // get comments by task
   async findByTask(userId: string, taskId: string) {
     const task = await this.database.task.findUnique({
       where: { id: taskId },
@@ -76,6 +79,8 @@ export class CommentsService {
     });
   }
 
+
+  // update comment
   async update(userId: string, commentId: string, dto: UpdateCommentDto) {
     const comment = await this.database.comment.findUnique({
       where: { id: commentId },
@@ -109,6 +114,7 @@ export class CommentsService {
     });
   }
 
+  // remove comment
   async remove(userId: string, commentId: string) {
     const comment = await this.database.comment.findUnique({
       where: { id: commentId },
@@ -134,6 +140,8 @@ export class CommentsService {
     return this.database.comment.delete({ where: { id: commentId } });
   }
 
+
+  // requireWorkspaceAccess allows users to access comments in a workspace
   private async requireWorkspaceAccess(userId: string, workspaceId: string) {
     const membership = await this.database.workspaceMember.findUnique({
       where: {

@@ -1,38 +1,38 @@
-# Project Management SaaS — Architecture
+# Kora — Architecture
+
+> Document de conception du projet, mis à jour pour refléter le code actuel.
+> Présentation du produit et démarrage : voir le [README](README.md).
 
 ## 1. Vision produit
-Linear/Jira-like SaaS multi-tenant avec workspaces, boards Kanban, tâches, commentaires, assignation et notifications temps réel.
+Outil de gestion de projets pour les agences digitales d'Afrique francophone : un espace de
+travail par agence, un tableau Kanban par projet client, des tâches assignées avec priorités et
+échéances, et un assistant IA qui s'appuie sur les données réelles de l'espace.
 
 ## 2. Stack
 
 ### Frontend
-- **Angular v22** (zoneless, OnPush par défaut, signals-first, inject())
-- **@ngrx/signals** (SignalStore) pour l’état global complexe
-- **RxJS** uniquement pour WebSocket / HTTP complexes, immédiatement converti via `toSignal()`
-- **Tailwind CSS v4** + **Spartan/UI** (headless primitives + Helm styles)
-- **Lucide Angular** pour les icônes
+- **Angular 22** (composants standalone, signals, `inject()`)
+- **Tailwind CSS 4** (thème sombre Kora défini dans `src/styles.css`)
+- **Lucide Angular** pour les icônes, **Chart.js** pour le tableau de bord
+- Réponses de l'assistant IA reçues en flux (Server-Sent Events)
 
 ### Backend
-- **NestJS v11** (architecture modulaire)
-- **Prisma ORM v7.5+** (moteur Wasm, query caching, nested transactions savepoints)
-- **PostgreSQL** sur **Neon** (DATABASE_URL poolé + DIRECT_URL pour migrations)
-- **WebSocket** via `@nestjs/platform-socket.io` pour notifications temps réel
-- **Zod** pour validation des payloads HTTP
+- **NestJS 11** (architecture modulaire)
+- **Prisma 7** + **PostgreSQL** sur **Neon** (`DATABASE_URL` seule ; l'URL directe des migrations en est déduite)
+- **Socket.IO** (`@nestjs/websockets`) pour le temps réel, avec authentification par JWT
+- **Zod** pour la validation des payloads HTTP
+- **SDK OpenAI** pointé vers Groq, DeepSeek ou OpenAI pour l'assistant
 
-## 3. Structure monorepo
+## 3. Structure du dépôt
 
 ```
 Management-SAAS/
-├── apps/
-│   ├── web/                 # Angular frontend
-│   └── api/                 # NestJS backend
-├── packages/
-│   └── shared/              # types/contracts partagés (optionnel)
-├── prisma/
-│   └── schema.prisma        # modèle de données unique
-├── .env                     # backend uniquement
-├── .env.example
-├── docker-compose.yml       # Postgres local optionnel
+├── backend/                 # API NestJS
+│   ├── prisma/              # schema.prisma, migrations, seed.ts (agence de démo)
+│   └── src/                 # auth, workspaces, boards, tasks, comments, realtime, ai
+├── frontend/                # Application Angular
+│   └── src/app/             # core, features, state, models
+├── render.yaml              # déploiement de l'API sur Render
 └── ARCHITECTURE.md
 ```
 
@@ -165,15 +165,14 @@ model Activity {
 ## 5. Architecture backend (NestJS)
 
 ### Modules
-- `AuthModule` — authentification (JWT, guards)
-- `UsersModule` — CRUD utilisateurs
-- `WorkspacesModule` — workspaces + membres
-- `BoardsModule` — boards + colonnes
-- `TasksModule` — tâches + assignations
-- `CommentsModule` — commentaires
-- `ActivitiesModule` — activité + notifications
-- `RealtimeModule` — WebSocket gateway
-- `PrismaModule` — provider global
+- `AuthModule` — inscription, connexion, renouvellement (JWT, guards)
+- `WorkspacesModule` — espaces de travail + membres et rôles
+- `BoardsModule` — projets (tableaux) + colonnes
+- `TasksModule` — tâches, assignations, déplacement entre colonnes
+- `CommentsModule` — commentaires de tâche
+- `RealtimeModule` — passerelle WebSocket
+- `AiModule` — assistant IA et conversations
+- `DatabaseModule` — client Prisma global
 
 ### Flow typique
 1. Client → Controller → DTO Zod → `ZodValidationPipe`
@@ -183,47 +182,49 @@ model Activity {
 
 ### Real-time
 - Gateway `/realtime` namespace
+- Le client envoie son jeton d'accès (`handshake.auth.token`) : l'identité vient du JWT vérifié,
+  et la room `workspace:{id}` n'est rejointe que par les membres de l'espace
 - Rooms par `workspace:{id}` et `user:{id}`
 - Événements: `task.created`, `task.updated`, `task.moved`, `comment.created`, `activity.created`
+- Le frontend ne s'y abonne pas encore (prochaine étape)
+
+### Assistant IA (`AiModule`)
+- `GET /api/ai/chat/stream` : réponse en flux, historique enregistré par conversation
+- Avec `workspaceId`, le prompt système contient les projets, colonnes, tâches, échéances et
+  membres de l'espace (accès vérifié), pour que l'assistant n'invente rien
+- Garde-fous : quota `AI_DAILY_LIMIT` messages par utilisateur et par 24 h, modèles limités à
+  `AI_MODEL` et `AI_ALLOWED_MODELS`, erreur claire si `AI_API_KEY` manque
 
 ## 6. Architecture frontend (Angular)
 
-### Structure `apps/web/src/app`
+### Structure `frontend/src/app`
 ```
 app/
-├── core/                    # guards, interceptors, providers globaux
-├── shared/                  # UI components (Spartan), pipes, utils
+├── core/                    # guards, intercepteur (jeton + renouvellement), services HTTP, modèles
 ├── features/
-│   ├── auth/
-│   ├── workspaces/
-│   ├── boards/
-│   ├── tasks/
-│   └── notifications/
-├── services/                # HTTP services (RxJS) + WebSocket service
-├── state/                   # SignalStores
-├── models/                  # interfaces TypeScript
+│   ├── landing/             # page d'accueil publique
+│   ├── auth/                # connexion (avec compte de démo), inscription
+│   ├── workspaces/          # liste, tableau de bord, équipe
+│   ├── boards/              # liste des projets, Kanban
+│   └── chat/                # assistant IA
+├── state/                   # stores à base de signals (workspace, board, auth)
 └── app.config.ts
 ```
 
 ### State management
-- **SignalStore** global:
-  - `AuthStore`
-  - `WorkspaceStore`
-  - `BoardStore`
-  - `TaskStore`
-  - `NotificationStore`
-- `toSignal()` pour les appels HTTP
-- Aucun `.subscribe()` dans les composants
+- Stores à base de signals Angular (`state/`) : `AuthStore`, `WorkspaceStore`, `BoardStore`
+- Services HTTP dans `core/services`, appelés depuis les composants
 
 ### Composants clés
-- `WorkspaceLayoutComponent` (shell avec sidebar)
-- `BoardComponent` (Kanban)
-- `TaskCardComponent`
-- `TaskDetailSheetComponent` (tâche + commentaires)
-- `NotificationToastComponent`
+- `App` (mise en page : barre latérale Kora)
+- `LandingComponent` (page d'accueil publique)
+- `KanbanComponent` (colonnes du projet, glisser-déposer, export CSV)
+- `DashboardComponent` (chiffres clés, retards, graphiques)
+- `AiChatComponent` (assistant avec suggestions)
 
 ## 7. Authentification
-- JWT access + refresh tokens
+- JWT access (15 min) + refresh token (7 jours) ; `POST /api/auth/refresh`
+- L'intercepteur Angular renouvelle le jeton sur un 401, puis rejoue la requête
 - Guards côté Angular
 - `JWTStrategy` côté NestJS
 - Mots de passe hashés avec bcrypt
@@ -235,33 +236,20 @@ app/
 - Pas de secrets dans le frontend (sauf clés publiques)
 - `.env` backend uniquement
 
-## 9. Plan d’implémentation par étapes
+## 9. Avancement
 
-1. **Backend base** — NestJS + Prisma + Neon + modules CRUD
-2. **Auth** — JWT register/login/guards
-3. **Workspaces** — CRUD + membres
-4. **Boards & Columns** — CRUD + ordonnancement
-5. **Tasks** — CRUD + assignation + drag & drop
-6. **Comments** — CRUD tâche
-7. **Realtime** — WebSocket + notifications
-8. **Frontend base** — Angular + Tailwind v4 + Spartan + Lucide
-9. **Auth UI** — login/register
-10. **Workspace UI** — liste, création, invitation
-11. **Board UI** — Kanban
-12. **Task UI** — détail + commentaires
-13. **Notifications UI** — temps réel
-14. **Polish & déploiement**
+| Étape | État |
+| --- | --- |
+| Backend : auth, espaces, membres, projets, colonnes, tâches, commentaires | Fait |
+| Assistant IA en flux avec contexte de l'espace | Fait |
+| Frontend : accueil, auth, espaces, tableau de bord, Kanban, équipe, assistant | Fait |
+| Déploiement (Render + Vercel) et seed de démo | Prêt |
+| Détail d'une tâche avec ses commentaires dans l'interface | À faire |
+| Abonnement du frontend au temps réel (notifications) | À faire |
+| Page « Discussions » | À faire (placeholder, absente de la navigation) |
 
 ## 10. Variables d’environnement (backend `.env`)
 
-```
-DATABASE_URL=postgresql://...
-DIRECT_URL=postgresql://...
-JWT_SECRET=...
-JWT_REFRESH_SECRET=...
-FRONTEND_URL=http://localhost:4200
-```
-
----
-
-**Prochaine étape proposée** : mettre en place le backend NestJS + Prisma + modèle de données.
+Voir [`backend/.env.example`](backend/.env.example) : `DATABASE_URL`, `JWT_SECRET`,
+`JWT_REFRESH_SECRET`, `FRONTEND_URL`, `PORT`, `AI_PROVIDER`, `AI_API_KEY`, `AI_MODEL`,
+`AI_ALLOWED_MODELS`, `AI_DAILY_LIMIT`.

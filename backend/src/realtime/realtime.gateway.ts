@@ -1,3 +1,4 @@
+import { JwtService } from '@nestjs/jwt';
 import {
   OnGatewayConnection,
   OnGatewayDisconnect,
@@ -5,6 +6,7 @@ import {
   WebSocketServer,
 } from '@nestjs/websockets';
 import { Server, Socket } from 'socket.io';
+import { DatabaseService } from '../database/database.service';
 
 @WebSocketGateway({
   namespace: 'realtime',
@@ -19,16 +21,38 @@ export class RealtimeGateway
   @WebSocketServer()
   server: Server;
 
-  handleConnection(client: Socket) {
-    const userId = client.handshake.auth.userId as string | undefined;
+  constructor(
+    private readonly jwtService: JwtService,
+    private readonly database: DatabaseService,
+  ) {}
+
+  /**
+   * Le client envoie son jeton d'accès (handshake.auth.token) et, s'il le souhaite,
+   * l'espace de travail à suivre. L'identité vient du jeton vérifié, jamais d'un
+   * identifiant fourni par le client, et l'espace n'est rejoint que par ses membres.
+   */
+  async handleConnection(client: Socket) {
+    const token = client.handshake.auth.token as string | undefined;
     const workspaceId = client.handshake.auth.workspaceId as string | undefined;
 
-    if (userId) {
-      client.join(`user:${userId}`);
+    let userId: string;
+    try {
+      const payload = await this.jwtService.verifyAsync<{ sub: string }>(token ?? '', {
+        secret: process.env.JWT_SECRET,
+      });
+      userId = payload.sub;
+    } catch {
+      client.disconnect(true);
+      return;
     }
 
+    await client.join(`user:${userId}`);
+
     if (workspaceId) {
-      client.join(`workspace:${workspaceId}`);
+      const membership = await this.database.workspaceMember.findUnique({
+        where: { workspaceId_userId: { workspaceId, userId } },
+      });
+      if (membership) await client.join(`workspace:${workspaceId}`);
     }
   }
 

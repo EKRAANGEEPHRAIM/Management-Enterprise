@@ -3,6 +3,7 @@ import {
   Controller,
   Delete,
   Get,
+  HttpCode,
   Param,
   Patch,
   Post,
@@ -23,6 +24,7 @@ export class WorkspacesController {
   constructor(private readonly workspacesService: WorkspacesService) {}
 
   @Post()
+  @HttpCode(201)
   @UsePipes(new ZodValidationPipe(createWorkspaceSchema))
   create(
     @CurrentUser('userId') userId: string,
@@ -32,11 +34,13 @@ export class WorkspacesController {
   }
 
   @Get()
+  @HttpCode(200)
   findAll(@CurrentUser('userId') userId: string) {
     return this.workspacesService.findAllForUser(userId);
   }
 
   @Get(':id')
+  @HttpCode(200)
   findOne(
     @CurrentUser('userId') userId: string,
     @Param('id') workspaceId: string,
@@ -45,6 +49,7 @@ export class WorkspacesController {
   }
 
   @Patch(':id')
+  @HttpCode(200)
   @UsePipes(new ZodValidationPipe(updateWorkspaceSchema))
   update(
     @CurrentUser('userId') userId: string,
@@ -55,6 +60,7 @@ export class WorkspacesController {
   }
 
   @Delete(':id')
+  @HttpCode(204)
   remove(
     @CurrentUser('userId') userId: string,
     @Param('id') workspaceId: string,
@@ -62,7 +68,17 @@ export class WorkspacesController {
     return this.workspacesService.remove(userId, workspaceId);
   }
 
+  @Get(':id/members')
+  @HttpCode(200)
+  findMembers(
+    @CurrentUser('userId') userId: string,
+    @Param('id') workspaceId: string,
+  ) {
+    return this.workspacesService.findOne(userId, workspaceId).then((w) => w.members);
+  }
+
   @Post(':id/members')
+  @HttpCode(201)
   @UsePipes(new ZodValidationPipe(addMemberSchema))
   addMember(
     @CurrentUser('userId') userId: string,
@@ -73,6 +89,7 @@ export class WorkspacesController {
   }
 
   @Delete(':id/members/:userId')
+  @HttpCode(204)
   removeMember(
     @CurrentUser('userId') userId: string,
     @Param('id') workspaceId: string,

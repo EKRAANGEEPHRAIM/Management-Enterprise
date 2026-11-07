@@ -13,9 +13,15 @@ import type { UpdateBoardDto } from './dto/update-board.dto';
 export class BoardsService {
   constructor(private readonly database: DatabaseService) {}
 
+
+  // TODO: Add validation for workspace access
   async create(userId: string, dto: CreateBoardDto) {
+  
+    //1: Check workspace access
     await this.requireWorkspaceAccess(userId, dto.workspaceId);
 
+
+    //2: Count boards in workspace
     const count = await this.database.board.count({
       where: { workspaceId: dto.workspaceId },
     });
@@ -31,7 +37,9 @@ export class BoardsService {
     });
   }
 
+  // TODO: Add validation for workspace access
   async findAllForWorkspace(userId: string, workspaceId: string) {
+    //1: Check workspace access
     await this.requireWorkspaceAccess(userId, workspaceId);
 
     return this.database.board.findMany({
@@ -41,6 +49,7 @@ export class BoardsService {
     });
   }
 
+  // Add validation for workspace access
   async findOne(userId: string, boardId: string) {
     const board = await this.database.board.findUnique({
       where: { id: boardId },
@@ -137,6 +146,8 @@ export class BoardsService {
     });
   }
 
+
+  // TODO: Add validation for workspace access
   private async requireWorkspaceAccess(userId: string, workspaceId: string) {
     const membership = await this.database.workspaceMember.findUnique({
       where: {

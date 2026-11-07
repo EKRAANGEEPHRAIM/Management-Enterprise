@@ -16,10 +16,11 @@ model User {
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
 
-  memberships WorkspaceMember[]
-  tasks       Task[]            @relation("TaskAssignees")
-  comments    Comment[]
-  activities  Activity[]
+  memberships   WorkspaceMember[]
+  tasks         Task[]            @relation("TaskAssignees")
+  comments      Comment[]
+  activities    Activity[]
+  conversations Conversation[]
 
   @@map("users")
 }
@@ -144,4 +145,38 @@ model Activity {
   actor     User      @relation(fields: [actorId], references: [id], onDelete: Cascade)
 
   @@map("activities")
+}
+
+enum MessageRole {
+  user
+  assistant
+  system
+}
+
+model Conversation {
+  id          String    @id @default(uuid())
+  userId      String
+  title       String    @default("New Chat")
+  model       String    @default("llama-3.3-70b-versatile")
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  user     User      @relation(fields: [userId], references: [id], onDelete: Cascade)
+  messages Message[]
+
+  @@map("conversations")
+}
+
+model Message {
+  id             String       @id @default(uuid())
+  conversationId String
+  role           MessageRole
+  content        String
+  promptTokens   Int?
+  completionTokens Int?
+  createdAt      DateTime     @default(now())
+
+  conversation Conversation @relation(fields: [conversationId], references: [id], onDelete: Cascade)
+
+  @@map("messages")
 }

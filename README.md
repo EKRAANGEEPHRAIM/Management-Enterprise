@@ -9,7 +9,7 @@ jour de la réunion et signale ce qui est en retard, à partir des données rée
 
 ## Essayer la démo
 
-**Application :** _lien à ajouter après déploiement_
+**Application :** https://management-enterprise-amb9.vercel.app
 
 Sur la page d'accueil, cliquez sur **« Explorer l'agence de démo »** : vous entrez dans
 l'agence fictive **Studio Baobab** (Abidjan), avec 4 membres, 3 projets clients et 14 tâches.

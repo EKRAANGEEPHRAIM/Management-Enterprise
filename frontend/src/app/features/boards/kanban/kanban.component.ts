@@ -33,29 +33,29 @@ interface ColumnWithTasks extends Column {
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <div class="h-full flex flex-col overflow-hidden bg-bg-base">
+    <div class="h-full flex flex-col overflow-hidden bg-paper">
       <!-- En-tête du projet -->
-      <header class="flex-shrink-0 px-6 py-5 border-b border-border-subtle">
+      <header class="flex-shrink-0 px-6 py-5 border-b border-rule">
         <div class="flex flex-wrap items-start justify-between gap-4">
           <div class="min-w-0">
-            <p class="text-xs font-semibold uppercase tracking-wider text-indigo-400">Projet client</p>
-            <h1 class="mt-1 text-2xl font-bold text-white truncate">{{ board()?.name ?? 'Projet' }}</h1>
+            <p class="text-xs font-semibold uppercase tracking-wider text-press">Projet client</p>
+            <h1 class="mt-1 text-2xl font-bold text-ink truncate">{{ board()?.name ?? 'Projet' }}</h1>
             @if (board()?.description) {
-              <p class="mt-1 max-w-3xl text-sm text-zinc-400">{{ board()?.description }}</p>
+              <p class="mt-1 max-w-[65ch] text-sm leading-6 text-muted">{{ board()?.description }}</p>
             }
           </div>
           <div class="flex items-center gap-2">
             <button
               (click)="exportCsv()"
               [disabled]="!tasks().length"
-              class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-border-subtle bg-bg-surface text-sm font-medium text-zinc-300 hover:text-white hover:border-zinc-600 disabled:opacity-40 transition"
+              class="inline-flex items-center gap-2 px-3 py-2 rounded-sm border border-rule bg-sheet text-sm font-medium text-ink-2 hover:text-ink hover:border-ink disabled:opacity-40 transition"
             >
               <svg lucideDownload class="w-4 h-4"></svg>
               Exporter (CSV)
             </button>
             <button
               (click)="showColumnForm.set(true)"
-              class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-border-subtle bg-bg-surface text-sm font-medium text-zinc-300 hover:text-white hover:border-zinc-600 transition"
+              class="inline-flex items-center gap-2 px-3 py-2 rounded-sm border border-rule bg-sheet text-sm font-medium text-ink-2 hover:text-ink hover:border-ink transition"
             >
               <svg lucideLayoutGrid class="w-4 h-4"></svg>
               Nouvelle colonne
@@ -63,7 +63,7 @@ interface ColumnWithTasks extends Column {
             <button
               (click)="openCreateTask()"
               [disabled]="!columns().length"
-              class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-500 text-sm font-semibold text-bg-card hover:bg-indigo-400 disabled:opacity-40 transition"
+              class="inline-flex items-center gap-2 px-4 py-2 rounded-sm bg-ink text-sm font-semibold text-sheet hover:bg-ink-2 disabled:opacity-40 transition"
             >
               <svg lucidePlus class="w-4 h-4"></svg>
               Nouvelle tâche
@@ -72,13 +72,13 @@ interface ColumnWithTasks extends Column {
         </div>
 
         @if (!loading()) {
-          <div class="mt-4 flex flex-wrap gap-4 text-xs text-zinc-400">
+          <div class="mt-4 flex flex-wrap gap-4 text-xs text-muted">
             <span>{{ tasks().length }} tâches</span>
             @if (overdueCount()) {
-              <span class="text-red-400">{{ overdueCount() }} en retard</span>
+              <span class="text-press">{{ overdueCount() }} en retard</span>
             }
             @if (urgentCount()) {
-              <span class="text-indigo-300">{{ urgentCount() }} urgente(s)</span>
+              <span class="text-press">{{ urgentCount() }} urgente(s)</span>
             }
           </div>
         }
@@ -87,34 +87,34 @@ interface ColumnWithTasks extends Column {
       <!-- Colonnes -->
       <div class="flex-1 overflow-x-auto overflow-y-hidden p-6 custom-scrollbar">
         @if (loading()) {
-          <div class="h-full flex items-center justify-center text-zinc-500">Chargement du projet…</div>
+          <div class="h-full flex items-center justify-center text-muted">Chargement du projet…</div>
         } @else if (!columnsWithTasks().length) {
           <div class="h-full flex flex-col items-center justify-center text-center">
-            <p class="text-white font-medium">Ce projet n'a pas encore de colonne.</p>
-            <p class="mt-1 text-sm text-zinc-500">Créez par exemple « À faire », « En cours », « En revue client », « Terminé ».</p>
-            <button (click)="showColumnForm.set(true)" class="mt-4 rounded-xl bg-indigo-500 px-4 py-2 text-sm font-semibold text-bg-card hover:bg-indigo-400">Créer une colonne</button>
+            <p class="text-ink font-medium">Ce projet n'a pas encore de colonne.</p>
+            <p class="mt-1 text-sm text-muted">Créez par exemple « À faire », « En cours », « En revue client », « Terminé ».</p>
+            <button (click)="showColumnForm.set(true)" class="mt-4 rounded-sm bg-ink px-4 py-2 text-sm font-semibold text-sheet hover:bg-ink-2">Créer une colonne</button>
           </div>
         } @else {
           <div class="flex h-full gap-4 min-w-max items-start">
             @for (column of columnsWithTasks(); track column.id) {
-              <div class="w-80 flex flex-col max-h-full rounded-2xl bg-bg-surface border border-border-subtle">
-                <div class="flex items-center justify-between px-4 py-3 border-b border-border-subtle">
+              <div class="w-80 flex flex-col max-h-full rounded-sm bg-sheet border border-rule">
+                <div class="flex items-center justify-between px-4 py-3 border-b border-rule">
                   <div class="flex items-center gap-2.5 min-w-0">
                     <span class="w-2.5 h-2.5 shrink-0 rounded-full" [style.background-color]="column.color ?? '#71717a'"></span>
-                    <h3 class="text-sm font-semibold text-white truncate">{{ column.name }}</h3>
-                    <span class="text-xs font-medium text-zinc-400 bg-bg-card px-2 py-0.5 rounded-full">{{ column.tasks.length }}</span>
+                    <h3 class="text-sm font-semibold text-ink truncate">{{ column.name }}</h3>
+                    <span class="text-xs font-medium text-muted bg-paper-2 px-2 py-0.5 rounded-full">{{ column.tasks.length }}</span>
                   </div>
                   <div class="flex items-center gap-1">
                     <button
                       (click)="openCreateTaskForColumn(column.id)"
-                      class="p-1.5 rounded-lg text-zinc-500 hover:bg-bg-card hover:text-white transition"
+                      class="p-1.5 rounded-sm text-muted hover:bg-paper-2 hover:text-ink transition"
                       aria-label="Ajouter une tâche"
                     >
                       <svg lucidePlus class="w-4 h-4"></svg>
                     </button>
                     <button
                       (click)="deleteColumn(column.id)"
-                      class="p-1.5 rounded-lg text-zinc-500 hover:bg-bg-card hover:text-red-400 transition"
+                      class="p-1.5 rounded-sm text-muted hover:bg-paper-2 hover:text-press transition"
                       aria-label="Supprimer la colonne"
                     >
                       <svg lucideTrash2 class="w-4 h-4"></svg>
@@ -132,19 +132,19 @@ interface ColumnWithTasks extends Column {
                       draggable="true"
                       (dragstart)="onDragStart($event, task.id)"
                       (click)="openEditTask(task)"
-                      class="rounded-xl border border-border-subtle bg-bg-card p-3.5 hover:border-indigo-500/50 transition cursor-grab active:cursor-grabbing"
+                      class="rounded-sm border border-rule bg-paper-2 p-3.5 hover:border-ink transition cursor-grab active:cursor-grabbing"
                     >
                       <div class="flex items-start justify-between gap-2">
-                        <h4 class="text-sm font-medium text-zinc-100 leading-snug">{{ task.title }}</h4>
+                        <h4 class="text-sm font-medium text-ink leading-snug">{{ task.title }}</h4>
                         <span class="shrink-0 text-[10px] font-semibold px-2 py-0.5 rounded-full" [class]="priorityClass(task.priority)">
                           {{ priorityLabel(task.priority) }}
                         </span>
                       </div>
                       @if (task.description) {
-                        <p class="mt-1.5 text-xs text-zinc-500 line-clamp-2">{{ task.description }}</p>
+                        <p class="mt-1.5 text-xs leading-5 text-muted line-clamp-2" [attr.title]="task.description">{{ task.description }}</p>
                       }
                       <div class="mt-3 flex items-center justify-between">
-                        <div class="flex items-center gap-1.5 text-xs" [class]="isOverdue(task) ? 'text-red-400' : 'text-zinc-500'">
+                        <div class="flex items-center gap-1.5 text-xs" [class]="isOverdue(task) ? 'text-press' : 'text-muted'">
                           <svg lucideCalendarDays class="w-3.5 h-3.5"></svg>
                           <span>
                             @if (task.dueDate) {
@@ -158,7 +158,7 @@ interface ColumnWithTasks extends Column {
                           <div class="flex -space-x-1.5">
                             @for (user of task.assignees.slice(0, 3); track user.id) {
                               <div
-                                class="w-6 h-6 rounded-full bg-indigo-500/20 text-indigo-200 flex items-center justify-center text-[10px] font-semibold border-2 border-bg-card"
+                                class="w-6 h-6 rounded-full bg-press/12 text-press flex items-center justify-center text-[10px] font-semibold border-2 border-sheet"
                                 [title]="user.name"
                               >
                                 {{ userInitials(user) }}
@@ -169,7 +169,7 @@ interface ColumnWithTasks extends Column {
                       </div>
                     </div>
                   } @empty {
-                    <p class="py-6 text-center text-xs text-zinc-600">Glissez une tâche ici</p>
+                    <p class="py-6 text-center text-xs text-muted">Glissez une tâche ici</p>
                   }
                 </div>
               </div>
@@ -180,27 +180,27 @@ interface ColumnWithTasks extends Column {
     </div>
 
     @if (showColumnForm()) {
-      <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+      <div class="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4">
         <form
           [formGroup]="columnForm"
           (ngSubmit)="createColumn()"
-          class="w-full max-w-sm rounded-2xl border border-border-subtle bg-bg-surface p-6 shadow-2xl"
+          class="w-full max-w-sm rounded-sm border border-rule bg-sheet p-6 shadow-2xl"
         >
-          <h3 class="text-lg font-semibold text-white mb-4">Nouvelle colonne</h3>
+          <h3 class="text-lg font-semibold text-ink mb-4">Nouvelle colonne</h3>
           <input
             formControlName="name"
             type="text"
             placeholder="Ex. : En revue client"
-            class="w-full rounded-lg bg-bg-card border border-border-subtle px-3 py-2 text-white placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500 mb-4"
+            class="w-full rounded-sm bg-paper-2 border border-rule px-3 py-2 text-ink placeholder-muted focus:outline-none focus:ring-2 focus:ring-ink mb-4"
           />
           <div class="flex justify-end gap-2">
-            <button type="button" (click)="showColumnForm.set(false)" class="rounded-lg border border-border-subtle px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white transition">
+            <button type="button" (click)="showColumnForm.set(false)" class="rounded-sm border border-rule px-4 py-2 text-sm font-medium text-ink-2 hover:text-ink transition">
               Annuler
             </button>
             <button
               type="submit"
               [disabled]="columnForm.invalid || creatingColumn()"
-              class="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-bg-card hover:bg-indigo-400 disabled:opacity-50 transition"
+              class="rounded-sm bg-ink px-4 py-2 text-sm font-semibold text-sheet hover:bg-ink-2 disabled:opacity-50 transition"
             >
               Créer
             </button>
@@ -210,13 +210,13 @@ interface ColumnWithTasks extends Column {
     }
 
     @if (showTaskForm()) {
-      <div class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4">
+      <div class="fixed inset-0 z-50 flex items-center justify-center bg-ink/40 p-4">
         <form
           [formGroup]="taskForm"
           (ngSubmit)="isEditMode() ? updateTask() : createTask()"
-          class="w-full max-w-md rounded-2xl border border-border-subtle bg-bg-surface p-6 shadow-2xl"
+          class="w-full max-w-md rounded-sm border border-rule bg-sheet p-6 shadow-2xl"
         >
-          <h3 class="text-lg font-semibold text-white mb-4">
+          <h3 class="text-lg font-semibold text-ink mb-4">
             {{ isEditMode() ? 'Modifier la tâche' : 'Nouvelle tâche' }}
           </h3>
           <div class="space-y-3">
@@ -224,18 +224,18 @@ interface ColumnWithTasks extends Column {
               formControlName="title"
               type="text"
               placeholder="Titre de la tâche"
-              class="w-full rounded-lg bg-bg-card border border-border-subtle px-3 py-2 text-white placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              class="w-full rounded-sm bg-paper-2 border border-rule px-3 py-2 text-ink placeholder-muted focus:outline-none focus:ring-2 focus:ring-ink"
             />
             <textarea
               formControlName="description"
               rows="3"
               placeholder="Description (facultative)"
-              class="w-full rounded-lg bg-bg-card border border-border-subtle px-3 py-2 text-white placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              class="w-full rounded-sm bg-paper-2 border border-rule px-3 py-2 text-ink placeholder-muted focus:outline-none focus:ring-2 focus:ring-ink"
             ></textarea>
             <div class="grid grid-cols-2 gap-3">
               <label class="block">
-                <span class="mb-1 block text-xs font-medium text-zinc-400">Priorité</span>
-                <select formControlName="priority" class="w-full rounded-lg bg-bg-card border border-border-subtle px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+                <span class="mb-1 block text-xs font-medium text-muted">Priorité</span>
+                <select formControlName="priority" class="w-full rounded-sm bg-paper-2 border border-rule px-3 py-2 text-ink focus:outline-none focus:ring-2 focus:ring-ink">
                   <option value="LOW">Basse</option>
                   <option value="MEDIUM">Moyenne</option>
                   <option value="HIGH">Haute</option>
@@ -243,13 +243,13 @@ interface ColumnWithTasks extends Column {
                 </select>
               </label>
               <label class="block">
-                <span class="mb-1 block text-xs font-medium text-zinc-400">Échéance</span>
-                <input formControlName="dueDate" type="date" class="w-full rounded-lg bg-bg-card border border-border-subtle px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+                <span class="mb-1 block text-xs font-medium text-muted">Échéance</span>
+                <input formControlName="dueDate" type="date" class="w-full rounded-sm bg-paper-2 border border-rule px-3 py-2 text-ink focus:outline-none focus:ring-2 focus:ring-ink" />
               </label>
             </div>
             <label class="block">
-              <span class="mb-1 block text-xs font-medium text-zinc-400">Colonne</span>
-              <select formControlName="columnId" class="w-full rounded-lg bg-bg-card border border-border-subtle px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
+              <span class="mb-1 block text-xs font-medium text-muted">Colonne</span>
+              <select formControlName="columnId" class="w-full rounded-sm bg-paper-2 border border-rule px-3 py-2 text-ink focus:outline-none focus:ring-2 focus:ring-ink">
                 @for (column of columns(); track column.id) {
                   <option [value]="column.id">{{ column.name }}</option>
                 }
@@ -262,7 +262,7 @@ interface ColumnWithTasks extends Column {
                 type="button"
                 (click)="deleteTask()"
                 [disabled]="deletingTask()"
-                class="rounded-lg border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm font-medium text-red-400 hover:bg-red-500/20 transition disabled:opacity-50"
+                class="rounded-sm border border-red-500/30 bg-red-500/10 px-4 py-2 text-sm font-medium text-press hover:bg-red-500/20 transition disabled:opacity-50"
               >
                 Supprimer
               </button>
@@ -270,13 +270,13 @@ interface ColumnWithTasks extends Column {
               <div></div>
             }
             <div class="flex gap-2">
-              <button type="button" (click)="closeTaskForm()" class="rounded-lg border border-border-subtle px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white transition">
+              <button type="button" (click)="closeTaskForm()" class="rounded-sm border border-rule px-4 py-2 text-sm font-medium text-ink-2 hover:text-ink transition">
                 Annuler
               </button>
               <button
                 type="submit"
                 [disabled]="taskForm.invalid || savingTask()"
-                class="rounded-lg bg-indigo-500 px-4 py-2 text-sm font-semibold text-bg-card hover:bg-indigo-400 disabled:opacity-50 transition"
+                class="rounded-sm bg-ink px-4 py-2 text-sm font-semibold text-sheet hover:bg-ink-2 disabled:opacity-50 transition"
               >
                 {{ isEditMode() ? 'Enregistrer' : 'Créer' }}
               </button>
@@ -537,7 +537,7 @@ export class KanbanComponent implements OnInit {
   }
 
   deleteColumn(columnId: string): void {
-    if (!confirm('Supprimer cette colonne et toutes ses tâches ?')) return;
+    if (!confirm('Supprimer cette colonne et toutes ses tâches ?')) return;
     this.deletingColumnId.set(columnId);
     this.boardService.removeColumn(this.boardId(), columnId).subscribe({
       next: () => {
@@ -596,14 +596,15 @@ export class KanbanComponent implements OnInit {
 
   priorityClass(priority: TaskPriority): string {
     switch (priority) {
+      // Hiérarchie typographique plutôt que des couleurs : seul l'urgent est imprimé en rouge
       case 'LOW':
-        return 'bg-zinc-500/15 text-zinc-300';
+        return 'border border-rule text-muted';
       case 'MEDIUM':
-        return 'bg-sky-500/15 text-sky-300';
+        return 'border border-ink-2/40 text-ink-2';
       case 'HIGH':
-        return 'bg-indigo-500/15 text-indigo-300';
+        return 'border border-ink font-bold text-ink';
       case 'URGENT':
-        return 'bg-red-500/15 text-red-300';
+        return 'bg-press font-bold text-sheet';
     }
   }
 

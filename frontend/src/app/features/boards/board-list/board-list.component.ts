@@ -25,12 +25,12 @@ import type { Board } from '../../../core/models/board.models';
       <div class="max-w-5xl mx-auto">
         <div class="flex items-center justify-between mb-6">
           <div>
-            <h1 class="text-2xl font-semibold text-white">Projets clients</h1>
-            <p class="text-zinc-400 text-sm mt-1">Un tableau Kanban par client ou par projet</p>
+            <h1 class="text-2xl font-semibold text-ink">Projets clients</h1>
+            <p class="text-muted text-sm mt-1">Un tableau Kanban par client ou par projet</p>
           </div>
           <button
             (click)="toggleCreate()"
-            class="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 transition"
+            class="inline-flex items-center gap-2 rounded-sm bg-ink px-4 py-2 text-sm font-medium text-sheet hover:bg-ink-2 transition"
           >
             <svg lucidePlus class="w-4 h-4"></svg>
             Nouveau projet
@@ -41,46 +41,46 @@ import type { Board } from '../../../core/models/board.models';
           <form
             [formGroup]="form"
             (ngSubmit)="isEditMode() ? updateBoard() : createBoard()"
-            class="mb-6 rounded-2xl border border-border-subtle bg-bg-surface p-5"
+            class="mb-6 rounded-sm border border-rule bg-sheet p-5"
           >
-            <h2 class="text-lg font-medium text-white mb-4">
+            <h2 class="text-lg font-medium text-ink mb-4">
               {{ isEditMode() ? 'Modifier le projet' : 'Nouveau projet client' }}
             </h2>
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
-                <label class="block text-xs font-medium text-zinc-400 mb-1">Nom</label>
+                <label class="block text-xs font-medium text-muted mb-1">Nom</label>
                 <input
                   formControlName="name"
                   type="text"
-                  class="w-full rounded-lg bg-bg-card border border-border-subtle px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  class="w-full rounded-sm bg-paper-2 border border-rule px-3 py-2 text-ink focus:outline-none focus:ring-2 focus:ring-ink"
                   placeholder="Ex. : Boutique Adjoua — site e-commerce"
                 />
               </div>
               <div>
-                <label class="block text-xs font-medium text-zinc-400 mb-1">Description</label>
+                <label class="block text-xs font-medium text-muted mb-1">Description</label>
                 <input
                   formControlName="description"
                   type="text"
-                  class="w-full rounded-lg bg-bg-card border border-border-subtle px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                  class="w-full rounded-sm bg-paper-2 border border-rule px-3 py-2 text-ink focus:outline-none focus:ring-2 focus:ring-ink"
                   placeholder="Client, objectif, date de livraison…"
                 />
               </div>
             </div>
             @if (formError()) {
-              <p class="mt-3 text-sm text-red-400">{{ formError() }}</p>
+              <p class="mt-3 text-sm text-press">{{ formError() }}</p>
             }
             <div class="mt-4 flex justify-end gap-3">
               <button
                 type="button"
                 (click)="closeForm()"
-                class="rounded-lg border border-border-subtle px-4 py-2 text-sm font-medium text-zinc-300 hover:bg-bg-card transition"
+                class="rounded-sm border border-rule px-4 py-2 text-sm font-medium text-ink-2 hover:bg-paper-2 transition"
               >
                 Annuler
               </button>
               <button
                 type="submit"
                 [disabled]="form.invalid || saving()"
-                class="rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50 transition"
+                class="rounded-sm bg-ink px-4 py-2 text-sm font-medium text-sheet hover:bg-ink-2 disabled:opacity-50 transition"
               >
                 {{ isEditMode() ? 'Enregistrer' : 'Créer' }}
               </button>
@@ -89,15 +89,15 @@ import type { Board } from '../../../core/models/board.models';
         }
 
         @if (loading()) {
-          <div class="text-center text-zinc-500 py-12">Chargement...</div>
+          <div class="text-center text-muted py-12">Chargement...</div>
         } @else if (boards().length === 0) {
           <div
-            class="text-center py-16 rounded-2xl border border-dashed border-border-subtle bg-bg-surface"
+            class="text-center py-16 rounded-sm border border-dashed border-rule bg-sheet"
           >
-            <p class="text-zinc-400">Aucun projet client dans cet espace pour l'instant.</p>
+            <p class="text-muted">Aucun projet client dans cet espace pour l'instant.</p>
             <button
               (click)="toggleCreate()"
-              class="mt-2 text-indigo-400 hover:text-indigo-300 text-sm"
+              class="mt-2 text-press hover:text-press text-sm"
             >
               Créer le premier board
             </button>
@@ -106,26 +106,26 @@ import type { Board } from '../../../core/models/board.models';
           <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             @for (board of boards(); track board.id) {
               <div
-                class="rounded-2xl border border-border-subtle bg-bg-surface p-5 hover:border-indigo-500/50 hover:bg-bg-card transition group"
+                class="rounded-sm border border-rule bg-sheet p-5 hover:border-ink hover:bg-paper-2 transition group"
               >
                 <div class="flex items-start justify-between mb-4">
                   <a
                     [routerLink]="['/w', workspaceId(), 'boards', board.id]"
-                    class="h-8 w-8 rounded-lg bg-emerald-500/10 flex items-center justify-center text-emerald-400"
+                    class="h-8 w-8 rounded-sm bg-emerald-500/10 flex items-center justify-center text-emerald-800"
                   >
                     <svg lucideLayoutGrid class="w-4 h-4"></svg>
                   </a>
                   <div class="flex items-center gap-1 opacity-0 group-hover:opacity-100 transition">
                     <button
                       (click)="openEditBoard(board)"
-                      class="p-1.5 rounded text-zinc-400 hover:text-white hover:bg-bg-card transition"
+                      class="p-1.5 rounded text-muted hover:text-ink hover:bg-paper-2 transition"
                       title="Modifier"
                     >
                       <svg lucidePencil class="w-3.5 h-3.5"></svg>
                     </button>
                     <button
                       (click)="deleteBoard(board.id)"
-                      class="p-1.5 rounded text-zinc-400 hover:text-red-400 hover:bg-bg-card transition"
+                      class="p-1.5 rounded text-muted hover:text-press hover:bg-paper-2 transition"
                       title="Supprimer"
                     >
                       <svg lucideTrash2 class="w-3.5 h-3.5"></svg>
@@ -133,13 +133,13 @@ import type { Board } from '../../../core/models/board.models';
                   </div>
                 </div>
                 <a [routerLink]="['/w', workspaceId(), 'boards', board.id]">
-                  <h3 class="text-white font-medium group-hover:text-indigo-300 transition">
+                  <h3 class="text-ink font-medium group-hover:text-press transition">
                     {{ board.name }}
                   </h3>
                   @if (board.description) {
-                    <p class="text-zinc-400 text-sm mt-1 line-clamp-2">{{ board.description }}</p>
+                    <p class="text-muted text-sm leading-6 mt-1 line-clamp-2" [attr.title]="board.description">{{ board.description }}</p>
                   }
-                  <span class="text-xs text-zinc-500 mt-3 inline-block"
+                  <span class="text-xs text-muted mt-3 inline-block"
                     >{{ board.columns?.length ?? 0 }} colonnes</span
                   >
                 </a>

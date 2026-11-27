@@ -1,66 +1,98 @@
 @import "tailwindcss";
 
 /*
- * Identité Kora : thème sombre chaud, accent ambre orangé (la couleur de la kora, en bois).
- * Les écrans utilisent les classes indigo-* de Tailwind : redéfinir cette palette ici
- * rhabille toute l'application sans toucher aux templates.
+ * Identité Kora : « le rapport du vendredi ».
+ * Une agence envoie chaque vendredi un point d'avancement à ses clients : Kora se présente comme
+ * ce bulletin imprimé. Papier journal, encre noire, rouge d'imprimerie pour ce qui est en retard,
+ * filets et gros titres à la place des dégradés et des halos.
  */
 @theme {
-  --color-bg-base: #0e0c0b;
-  --color-bg-surface: #151210;
-  --color-bg-card: #1b1715;
-  --color-border-subtle: #2b2522;
+  /* Papier et encre */
+  --color-paper: #f3f0e8;
+  --color-paper-2: #e9e4d8;
+  --color-sheet: #fbfaf6;
+  --color-rule: #d6cfbf;
+  --color-ink: #151515;
+  --color-ink-2: #3b3833;
+  --color-muted: #6b675f;
+  /* Rouge d'imprimerie : retards, urgences, accents */
+  --color-press: #c8211e;
+  --color-press-deep: #9e1a17;
 
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Sora', 'Inter', system-ui, sans-serif;
-
-  /* indigo-* → ambre orangé Kora */
-  --color-indigo-50: #fff8eb;
-  --color-indigo-100: #ffecc6;
-  --color-indigo-200: #ffd688;
-  --color-indigo-300: #ffbb4a;
-  --color-indigo-400: #ffa120;
-  --color-indigo-500: #f97f07;
-  --color-indigo-600: #dd5b02;
-  --color-indigo-700: #b73d06;
-  --color-indigo-800: #942e0c;
-  --color-indigo-900: #7a270d;
-  --color-indigo-950: #461102;
+  --font-sans: 'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-display: 'Newsreader', Georgia, 'Times New Roman', serif;
 }
 
 h1,
 h2 {
   font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
-/* Styles globaux pour une application SaaS fixe de type bureau */
-html, body {
+/* Application plein écran de type bureau : chaque page gère son défilement */
+html,
+body {
   margin: 0;
   padding: 0;
   width: 100vw;
   height: 100vh;
   overflow: hidden;
-  background-color: var(--color-bg-base);
-  color: #f4f4f5;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
   font-family: var(--font-sans);
-  font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  -webkit-font-smoothing: antialiased;
 }
 
-/* Suppression des barres de défilement par défaut pour les tableaux Kanban */
+:focus-visible {
+  outline: 2px solid var(--color-ink);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: #f6d2c9;
+}
+
+/* ─── Éléments de mise en page « journal » ─── */
+
+/* Surtitre en petites capitales espacées (rubrique) */
+.kicker {
+  font-family: var(--font-sans);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+/* Double filet de une : épais puis fin */
+.rule-double {
+  border-top: 3px solid var(--color-ink);
+  box-shadow: 0 3px 0 var(--color-paper), 0 4px 0 var(--color-ink);
+}
+
+/* Tampon rouge « EN RETARD » */
+.stamp-late {
+  display: inline-block;
+  padding: 0.1rem 0.45rem;
+  border: 1.5px solid var(--color-press);
+  color: var(--color-press);
+  font-size: 0.68rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* Barres de défilement discrètes pour les tableaux Kanban */
 .custom-scrollbar::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
-
 .custom-scrollbar::-webkit-scrollbar-track {
   background: transparent;
 }
-
 .custom-scrollbar::-webkit-scrollbar-thumb {
-  background: var(--color-border-subtle);
-  border-radius: 9999px;
+  background: var(--color-rule);
 }
-
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
-  background: #3f3f46;
+  background: var(--color-muted);
 }

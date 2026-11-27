@@ -6,55 +6,58 @@ app-root {
   overflow: hidden;
 }
 
-/* Logo : la lettre K sur le dégradé ambre de Kora */
-.kora-mark {
-  display: grid;
-  place-items: center;
-  width: 2rem;
-  height: 2rem;
-  border-radius: 0.625rem;
-  background: linear-gradient(135deg, #ffa120, #dd5b02);
-  color: #1b1715;
-  font-weight: 800;
-  font-size: 1rem;
-}
-
+/* Rubriques du sommaire : petites capitales, filet dessous */
 .nav-title {
-  margin-bottom: 0.5rem;
-  padding: 0 0.75rem;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
+  margin: 0 0 0.25rem;
+  padding: 0 0.5rem 0.35rem;
+  border-bottom: 1px solid var(--color-ink);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: #71717a;
+  color: var(--color-ink);
 }
 
+/* Entrées du sommaire, séparées par des filets fins */
 .nav-link {
+  position: relative;
   display: flex;
-  align-items: center;
-  gap: 0.75rem;
-  margin-bottom: 0.125rem;
-  padding: 0.55rem 0.75rem;
-  border-radius: 0.625rem;
-  font-size: 0.875rem;
-  font-weight: 500;
-  color: #a1a1aa;
+  flex-direction: column;
+  padding: 0.6rem 0.5rem;
+  border-bottom: 1px solid var(--color-rule);
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-ink-2);
   text-decoration: none;
   transition: background-color 150ms ease, color 150ms ease;
 }
 
 .nav-link:hover {
-  background-color: #1b1715;
-  color: #ffffff;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
 }
 
 .nav-link-active {
-  background-color: rgb(249 127 7 / 0.12);
-  color: #ffbb4a;
+  color: var(--color-ink);
+  font-weight: 800;
 }
 
-.nav-icon {
-  width: 1.125rem;
-  height: 1.125rem;
-  flex-shrink: 0;
+.nav-link-active::before {
+  content: '';
+  position: absolute;
+  left: -1rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 4px;
+  background: var(--color-press);
+}
+
+.nav-hint {
+  margin-top: 0.1rem;
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 500;
+  color: var(--color-muted);
 }

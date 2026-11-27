@@ -39,12 +39,12 @@ import type { Workspace } from '../../../core/models/workspace.models';
   ],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <div class="flex h-screen w-screen overflow-hidden bg-bg-base">
-      <aside class="w-64 flex flex-col border-r border-border-subtle bg-bg-surface">
-        <div class="p-4 border-b border-border-subtle">
+    <div class="flex h-screen w-screen overflow-hidden bg-paper">
+      <aside class="w-64 flex flex-col border-r border-rule bg-sheet">
+        <div class="p-4 border-b border-rule">
           <a
             routerLink="/w"
-            class="flex items-center gap-2 text-zinc-400 hover:text-white transition text-sm"
+            class="flex items-center gap-2 text-muted hover:text-ink transition text-sm"
           >
             <svg lucideArrowLeft class="w-4 h-4"></svg>
             Espaces de travail
@@ -54,43 +54,43 @@ import type { Workspace } from '../../../core/models/workspace.models';
         <div class="p-4">
           <div class="mb-6">
             <div
-              class="h-10 w-10 rounded-xl bg-indigo-500/10 flex items-center justify-center text-indigo-400 font-semibold mb-3"
+              class="h-10 w-10 rounded-sm bg-press/8 flex items-center justify-center text-press font-semibold mb-3"
             >
               {{ workspace()?.name?.charAt(0)?.toUpperCase() ?? 'W' }}
             </div>
-            <h2 class="text-white font-medium truncate">{{ workspace()?.name ?? 'Workspace' }}</h2>
-            <p class="text-zinc-500 text-xs truncate">{{ workspace()?.slug }}</p>
+            <h2 class="text-ink font-medium truncate">{{ workspace()?.name ?? 'Workspace' }}</h2>
+            <p class="text-muted text-xs truncate">{{ workspace()?.slug }}</p>
           </div>
 
           <nav class="space-y-1">
             <a
               [routerLink]="['/w', workspaceId(), 'dashboard']"
-              routerLinkActive="bg-bg-card text-white"
-              class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-zinc-400 hover:bg-bg-card hover:text-white transition"
+              routerLinkActive="bg-paper-2 text-ink"
+              class="flex items-center gap-3 rounded-sm px-3 py-2 text-sm font-medium text-muted hover:bg-paper-2 hover:text-ink transition"
             >
               <svg lucideBarChart3 class="w-[18px] h-[18px]"></svg>
               Dashboard
             </a>
             <a
               [routerLink]="['/w', workspaceId(), 'boards']"
-              routerLinkActive="bg-bg-card text-white"
-              class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-zinc-400 hover:bg-bg-card hover:text-white transition"
+              routerLinkActive="bg-paper-2 text-ink"
+              class="flex items-center gap-3 rounded-sm px-3 py-2 text-sm font-medium text-muted hover:bg-paper-2 hover:text-ink transition"
             >
               <svg lucideLayoutGrid class="w-[18px] h-[18px]"></svg>
               Boards
             </a>
             <a
               [routerLink]="['/w', workspaceId(), 'members']"
-              routerLinkActive="bg-bg-card text-white"
-              class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-zinc-400 hover:bg-bg-card hover:text-white transition"
+              routerLinkActive="bg-paper-2 text-ink"
+              class="flex items-center gap-3 rounded-sm px-3 py-2 text-sm font-medium text-muted hover:bg-paper-2 hover:text-ink transition"
             >
               <svg lucideUsers class="w-[18px] h-[18px]"></svg>
               Membres
             </a>
             <a
               [routerLink]="['/w', workspaceId(), 'chat']"
-              routerLinkActive="bg-bg-card text-white"
-              class="flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-zinc-400 hover:bg-bg-card hover:text-white transition"
+              routerLinkActive="bg-paper-2 text-ink"
+              class="flex items-center gap-3 rounded-sm px-3 py-2 text-sm font-medium text-muted hover:bg-paper-2 hover:text-ink transition"
             >
               <svg lucideMessageSquare class="w-[18px] h-[18px]"></svg>
               AI Chat
@@ -98,21 +98,21 @@ import type { Workspace } from '../../../core/models/workspace.models';
           </nav>
         </div>
 
-        <div class="mt-auto p-4 border-t border-border-subtle">
+        <div class="mt-auto p-4 border-t border-rule">
           <div class="flex items-center gap-3">
             <div
-              class="h-8 w-8 rounded-full bg-zinc-700 flex items-center justify-center text-xs font-medium text-white"
+              class="h-8 w-8 rounded-full bg-paper-2 flex items-center justify-center text-xs font-medium text-ink"
             >
               {{ currentUser()?.name?.charAt(0)?.toUpperCase() ?? 'U' }}
             </div>
             <div class="min-w-0">
-              <p class="text-sm font-medium text-white truncate">{{ currentUser()?.name }}</p>
-              <p class="text-xs text-zinc-500 truncate">{{ currentUser()?.email }}</p>
+              <p class="text-sm font-medium text-ink truncate">{{ currentUser()?.name }}</p>
+              <p class="text-xs text-muted truncate">{{ currentUser()?.email }}</p>
             </div>
           </div>
           <button
             (click)="logout()"
-            class="mt-3 w-full flex items-center justify-center gap-2 rounded-lg border border-border-subtle bg-bg-card px-3 py-2 text-xs font-medium text-zinc-400 hover:text-white transition"
+            class="mt-3 w-full flex items-center justify-center gap-2 rounded-sm border border-rule bg-paper-2 px-3 py-2 text-xs font-medium text-muted hover:text-ink transition"
           >
             <svg lucideLogOut class="w-3.5 h-3.5"></svg>
             Déconnexion

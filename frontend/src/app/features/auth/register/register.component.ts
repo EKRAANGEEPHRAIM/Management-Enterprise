@@ -3,80 +3,52 @@ import { FormBuilder, FormGroup, ReactiveFormsModule, Validators } from '@angula
 import { Router, RouterLink } from '@angular/router';
 import { CommonModule } from '@angular/common';
 import { AuthService } from '../../../core/services/auth.service';
+import { AuthFrameComponent } from '../auth-frame.component';
 
 @Component({
   selector: 'app-register',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [CommonModule, ReactiveFormsModule, RouterLink, AuthFrameComponent],
   changeDetection: ChangeDetectionStrategy.Eager,
   template: `
-    <div class="min-h-screen flex items-center justify-center bg-bg-base p-4">
-      <form
-        [formGroup]="form"
-        (ngSubmit)="onSubmit()"
-        class="w-full max-w-md bg-bg-surface border border-border-subtle rounded-2xl p-8 shadow-2xl"
-      >
-        <h1 class="text-2xl font-semibold text-white mb-1">Inscription</h1>
-        <p class="text-zinc-400 text-sm mb-6">Crée ton compte pour commencer</p>
+    <app-auth-frame>
+      <p class="kicker text-muted">Inscription</p>
+      <h1 class="mt-2 text-4xl leading-none">Ouvrez le bureau de votre agence.</h1>
+      <p class="mt-3 text-ink-2">Un compte, puis un espace pour l'agence : vous y inviterez l'équipe ensuite.</p>
 
-        @if (error()) {
-          <div
-            class="mb-4 rounded-lg bg-red-500/10 border border-red-500/20 p-3 text-sm text-red-400"
-          >
-            {{ error() }}
-          </div>
-        }
+      @if (error()) {
+        <p role="alert" class="mt-6 border-l-4 border-press bg-press/8 px-3 py-2.5 text-sm text-press-deep">{{ error() }}</p>
+      }
 
-        <div class="space-y-4">
-          <div>
-            <label class="block text-xs font-medium text-zinc-400 mb-1">Nom</label>
-            <input
-              formControlName="name"
-              type="text"
-              class="w-full rounded-lg bg-bg-card border border-border-subtle px-3 py-2 text-white placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              placeholder="Jean Dupont"
-            />
-          </div>
+      <form [formGroup]="form" (ngSubmit)="onSubmit()" class="mt-8 space-y-5">
+        <label class="block">
+          <span class="kicker mb-1.5 block text-muted">Votre nom</span>
+          <input formControlName="name" type="text" autocomplete="name" placeholder="Aïcha Koné"
+            class="w-full border-0 border-b-2 border-ink bg-transparent px-0 py-2 text-lg text-ink placeholder-muted/70 focus:border-press focus:outline-none focus:ring-0" />
+        </label>
+        <label class="block">
+          <span class="kicker mb-1.5 block text-muted">E-mail</span>
+          <input formControlName="email" type="email" autocomplete="email" placeholder="vous@agence.ci"
+            class="w-full border-0 border-b-2 border-ink bg-transparent px-0 py-2 text-lg text-ink placeholder-muted/70 focus:border-press focus:outline-none focus:ring-0" />
+        </label>
+        <label class="block">
+          <span class="kicker mb-1.5 block text-muted">Mot de passe</span>
+          <input formControlName="password" type="password" autocomplete="new-password"
+            class="w-full border-0 border-b-2 border-ink bg-transparent px-0 py-2 text-lg text-ink focus:border-press focus:outline-none focus:ring-0" />
+          <span class="mt-1.5 block text-xs text-muted">8 caractères minimum.</span>
+        </label>
 
-          <div>
-            <label class="block text-xs font-medium text-zinc-400 mb-1">Email</label>
-            <input
-              formControlName="email"
-              type="email"
-              class="w-full rounded-lg bg-bg-card border border-border-subtle px-3 py-2 text-white placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              placeholder="ton@email.com"
-            />
-          </div>
-
-          <div>
-            <label class="block text-xs font-medium text-zinc-400 mb-1">Mot de passe</label>
-            <input
-              formControlName="password"
-              type="password"
-              class="w-full rounded-lg bg-bg-card border border-border-subtle px-3 py-2 text-white placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-indigo-500"
-              placeholder="••••••••"
-            />
-          </div>
-        </div>
-
-        <button
-          type="submit"
-          [disabled]="form.invalid || loading()"
-          class="mt-6 w-full rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50 disabled:cursor-not-allowed transition"
-        >
-          @if (loading()) {
-            Création en cours...
-          } @else {
-            S'inscrire
-          }
+        <button type="submit" [disabled]="form.invalid || loading()"
+          class="w-full bg-ink px-4 py-3 font-semibold text-sheet transition hover:bg-ink-2 disabled:cursor-not-allowed disabled:opacity-50">
+          {{ loading() ? 'Création en cours…' : 'Créer mon compte' }}
         </button>
-
-        <p class="mt-4 text-center text-sm text-zinc-400">
-          Déjà un compte ?
-          <a routerLink="/auth/login" class="text-indigo-400 hover:text-indigo-300">Se connecter</a>
-        </p>
       </form>
-    </div>
+
+      <p class="mt-6 text-sm text-ink-2">
+        Déjà un compte&nbsp;?
+        <a routerLink="/auth/login" class="font-semibold text-press underline underline-offset-4">Se connecter</a>
+      </p>
+    </app-auth-frame>
   `,
 })
 export class RegisterComponent {

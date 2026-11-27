@@ -17,27 +17,27 @@ import type { WorkspaceMember, WorkspaceRole } from '../../../core/models/worksp
       <div class="max-w-3xl mx-auto">
         <div class="flex items-center justify-between mb-6">
           <div>
-            <h1 class="text-2xl font-semibold text-white">Membres</h1>
-            <p class="text-zinc-400 text-sm mt-1">Gère les accès de l’espace de travail</p>
+            <h1 class="text-2xl font-semibold text-ink">Membres</h1>
+            <p class="text-muted text-sm mt-1">Gère les accès de l’espace de travail</p>
           </div>
         </div>
 
         <form
           [formGroup]="form"
           (ngSubmit)="addMember()"
-          class="mb-8 rounded-2xl border border-border-subtle bg-bg-surface p-5"
+          class="mb-8 rounded-sm border border-rule bg-sheet p-5"
         >
-          <h2 class="text-lg font-medium text-white mb-4">Inviter un membre</h2>
+          <h2 class="text-lg font-medium text-ink mb-4">Inviter un membre</h2>
           <div class="flex flex-col sm:flex-row gap-3">
             <input
               formControlName="email"
               type="email"
               placeholder="email@exemple.com"
-              class="flex-1 rounded-lg bg-bg-card border border-border-subtle px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              class="flex-1 rounded-sm bg-paper-2 border border-rule px-3 py-2 text-ink focus:outline-none focus:ring-2 focus:ring-ink"
             />
             <select
               formControlName="role"
-              class="rounded-lg bg-bg-card border border-border-subtle px-3 py-2 text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              class="rounded-sm bg-paper-2 border border-rule px-3 py-2 text-ink focus:outline-none focus:ring-2 focus:ring-ink"
             >
               <option value="MEMBER">Membre</option>
               <option value="ADMIN">Admin</option>
@@ -45,53 +45,53 @@ import type { WorkspaceMember, WorkspaceRole } from '../../../core/models/worksp
             <button
               type="submit"
               [disabled]="form.invalid || adding()"
-              class="inline-flex items-center justify-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-500 disabled:opacity-50 transition"
+              class="inline-flex items-center justify-center gap-2 rounded-sm bg-ink px-4 py-2 text-sm font-medium text-sheet hover:bg-ink-2 disabled:opacity-50 transition"
             >
               <svg lucidePlus class="w-4 h-4"></svg>
               Inviter
             </button>
           </div>
           @if (formError()) {
-            <p class="mt-3 text-sm text-red-400">{{ formError() }}</p>
+            <p class="mt-3 text-sm text-press">{{ formError() }}</p>
           }
         </form>
 
         @if (loading()) {
-          <div class="text-center text-zinc-500 py-12">Chargement...</div>
+          <div class="text-center text-muted py-12">Chargement...</div>
         } @else {
-          <div class="rounded-2xl border border-border-subtle bg-bg-surface overflow-hidden">
-            <div class="px-5 py-3 border-b border-border-subtle bg-bg-card">
-              <h3 class="text-sm font-medium text-zinc-300 inline-flex items-center gap-2">
+          <div class="rounded-sm border border-rule bg-sheet overflow-hidden">
+            <div class="px-5 py-3 border-b border-rule bg-paper-2">
+              <h3 class="text-sm font-medium text-ink-2 inline-flex items-center gap-2">
                 <svg lucideUsers class="w-4 h-4"></svg>
                 {{ members().length }} membre{{ members().length > 1 ? 's' : '' }}
               </h3>
             </div>
-            <ul class="divide-y divide-border-subtle">
+            <ul class="divide-y divide-rule">
               @for (member of members(); track member.id) {
                 <li
-                  class="flex items-center justify-between px-5 py-4 hover:bg-bg-card/50 transition"
+                  class="flex items-center justify-between px-5 py-4 hover:bg-paper-2/60 transition"
                 >
                   <div class="flex items-center gap-3">
                     <div
-                      class="h-9 w-9 rounded-full bg-zinc-700 flex items-center justify-center text-sm font-medium text-white"
+                      class="h-9 w-9 rounded-full bg-paper-2 flex items-center justify-center text-sm font-medium text-ink"
                     >
                       {{ member.user.name.charAt(0).toUpperCase() }}
                     </div>
                     <div>
-                      <p class="text-sm font-medium text-white">{{ member.user.name }}</p>
-                      <p class="text-xs text-zinc-500">{{ member.user.email }}</p>
+                      <p class="text-sm font-medium text-ink">{{ member.user.name }}</p>
+                      <p class="text-xs text-muted">{{ member.user.email }}</p>
                     </div>
                   </div>
                   <div class="flex items-center gap-3">
                     <span
-                      class="rounded px-2 py-1 text-xs font-medium bg-zinc-700/50 text-zinc-300"
+                      class="rounded px-2 py-1 text-xs font-medium bg-paper-2 text-ink-2"
                     >
                       {{ member.role }}
                     </span>
                     @if (canRemove(member)) {
                       <button
                         (click)="removeMember(member.userId)"
-                        class="p-1.5 rounded text-zinc-500 hover:text-red-400 hover:bg-bg-card transition"
+                        class="p-1.5 rounded text-muted hover:text-press hover:bg-paper-2 transition"
                         title="Retirer"
                       >
                         <svg lucideTrash2 class="w-4 h-4"></svg>

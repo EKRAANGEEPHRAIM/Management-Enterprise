@@ -9,14 +9,8 @@ import {
 import { CommonModule } from '@angular/common';
 import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { filter } from 'rxjs';
-import {
-  LucideBarChart3,
-  LucideBriefcase,
-  LucideLayoutGrid,
-  LucideLogOut,
-  LucideSparkles,
-  LucideUsers,
-} from '@lucide/angular';
+import { LucideLogOut } from '@lucide/angular';
+import { MastheadComponent } from './shared/masthead.component';
 import { AuthService } from './core/services/auth.service';
 import { WorkspaceService } from './core/services/workspace.service';
 import { WorkspaceStore } from './state/workspace.store';
@@ -29,12 +23,8 @@ import { WorkspaceStore } from './state/workspace.store';
     RouterOutlet,
     RouterLink,
     RouterLinkActive,
-    LucideBarChart3,
-    LucideBriefcase,
-    LucideLayoutGrid,
     LucideLogOut,
-    LucideSparkles,
-    LucideUsers,
+    MastheadComponent,
   ],
   templateUrl: './app.html',
   changeDetection: ChangeDetectionStrategy.Eager,

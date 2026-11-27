@@ -41,7 +41,7 @@ type TaskSeed = {
 const BOARDS: { name: string; description: string; tasks: TaskSeed[] }[] = [
   {
     name: 'Boutique Adjoua — site e-commerce',
-    description: 'Boutique de pagnes et accessoires : catalogue, panier, paiement Mobile Money. Livraison prévue fin du mois.',
+    description: 'Boutique de pagnes et accessoires : catalogue, panier, paiement Mobile Money. Livraison prévue fin du mois.',
     tasks: [
       { title: 'Maquettes Figma des pages produit', column: 3, priority: TaskPriority.HIGH, due: -12, assignees: ['grace@kora.app'] },
       { title: 'Intégration du catalogue (Angular)', column: 1, priority: TaskPriority.HIGH, due: 3, assignees: ['kevin@kora.app'], comment: ['kevin@kora.app', 'Les filtres par taille et couleur sont faits, reste la pagination.'] },
@@ -64,7 +64,7 @@ const BOARDS: { name: string; description: string; tasks: TaskSeed[] }[] = [
   },
   {
     name: 'Studio Baobab — site de l\'agence',
-    description: 'Projet interne : refonte du site vitrine et des études de cas.',
+    description: 'Projet interne : refonte du site vitrine et des études de cas.',
     tasks: [
       { title: 'Rédiger l\'étude de cas Boutique Adjoua', column: 0, priority: TaskPriority.LOW, due: 25, assignees: ['demo@kora.app'] },
       { title: 'Nouvelle page Services', column: 1, priority: TaskPriority.MEDIUM, due: 7, assignees: ['grace@kora.app'] },
@@ -91,7 +91,7 @@ async function main(): Promise<void> {
     data: {
       name: 'Studio Baobab',
       slug: WORKSPACE_SLUG,
-      description: 'Agence digitale à Abidjan : sites, applications mobiles et e-commerce.',
+      description: 'Agence digitale à Abidjan : sites, applications mobiles et e-commerce.',
       members: {
         create: TEAM.map((member) => ({ userId: users.get(member.email)!, role: member.role })),
       },

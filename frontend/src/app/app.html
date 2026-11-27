@@ -1,66 +1,56 @@
 @if (isBareRoute()) {
   <router-outlet />
 } @else {
-  <div class="h-screen w-screen overflow-hidden flex bg-bg-base text-zinc-100">
-    <!-- Barre latérale -->
-    <aside class="w-64 shrink-0 bg-bg-surface border-r border-border-subtle flex flex-col">
-      <a routerLink="/workspaces" class="h-16 flex items-center gap-3 px-6 border-b border-border-subtle">
-        <span class="kora-mark">K</span>
-        <span class="font-[family-name:var(--font-display)] text-lg font-bold tracking-tight text-white">Kora</span>
+  <div class="flex h-screen w-screen overflow-hidden bg-paper text-ink">
+    <!-- Barre latérale : le sommaire du bulletin -->
+    <aside class="flex w-64 shrink-0 flex-col border-r-2 border-ink bg-sheet">
+      <a routerLink="/workspaces" class="block px-6 pb-5 pt-6" aria-label="Kora, mes espaces">
+        <app-masthead [size]="1.9" />
       </a>
 
-      <nav class="flex-1 overflow-y-auto px-3 py-5 space-y-6">
-        <div>
-          <h3 class="nav-title">Agence</h3>
-          <a routerLink="/workspaces" routerLinkActive="nav-link-active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
-            <svg lucideBriefcase class="nav-icon"></svg>
-            <span>Espaces de travail</span>
-          </a>
-        </div>
+      <nav class="flex-1 overflow-y-auto px-4 pb-6" aria-label="Navigation principale">
+        <p class="nav-title">L'agence</p>
+        <a routerLink="/workspaces" routerLinkActive="nav-link-active" [routerLinkActiveOptions]="{ exact: true }" class="nav-link">
+          <span>Espaces de travail</span>
+        </a>
 
         @if (workspaceId(); as id) {
-          <div>
-            <h3 class="nav-title truncate">{{ workspaceName() }}</h3>
-            <a [routerLink]="['/w', id, 'dashboard']" routerLinkActive="nav-link-active" class="nav-link">
-              <svg lucideBarChart3 class="nav-icon"></svg>
-              <span>Tableau de bord</span>
-            </a>
-            <a [routerLink]="['/w', id, 'boards']" routerLinkActive="nav-link-active" class="nav-link">
-              <svg lucideLayoutGrid class="nav-icon"></svg>
-              <span>Projets clients</span>
-            </a>
-            <a [routerLink]="['/w', id, 'members']" routerLinkActive="nav-link-active" class="nav-link">
-              <svg lucideUsers class="nav-icon"></svg>
-              <span>Équipe</span>
-            </a>
-            <a [routerLink]="['/w', id, 'chat']" routerLinkActive="nav-link-active" class="nav-link">
-              <svg lucideSparkles class="nav-icon"></svg>
-              <span>Assistant IA</span>
-            </a>
-          </div>
+          <p class="nav-title mt-6 truncate">{{ workspaceName() }}</p>
+          <a [routerLink]="['/w', id, 'dashboard']" routerLinkActive="nav-link-active" class="nav-link">
+            <span>La une</span><span class="nav-hint">tableau de bord</span>
+          </a>
+          <a [routerLink]="['/w', id, 'boards']" routerLinkActive="nav-link-active" class="nav-link">
+            <span>Projets clients</span>
+          </a>
+          <a [routerLink]="['/w', id, 'members']" routerLinkActive="nav-link-active" class="nav-link">
+            <span>L'équipe</span>
+          </a>
+          <a [routerLink]="['/w', id, 'chat']" routerLinkActive="nav-link-active" class="nav-link">
+            <span>L'assistant</span><span class="nav-hint">rédige pour vous</span>
+          </a>
         } @else {
-          <p class="px-3 text-xs leading-5 text-zinc-500">Ouvrez un espace de travail pour voir ses projets, son équipe et l'assistant IA.</p>
+          <p class="mt-4 text-sm leading-6 text-muted">Ouvrez un espace de travail pour voir ses projets, son équipe et l'assistant.</p>
         }
       </nav>
 
-      <div class="p-4 border-t border-border-subtle">
+      <div class="border-t-2 border-ink px-5 py-4">
         <div class="flex items-center gap-3">
-          <div class="w-9 h-9 shrink-0 rounded-full bg-indigo-500/15 text-indigo-300 flex items-center justify-center text-sm font-semibold">
+          <div class="grid size-9 shrink-0 place-items-center bg-ink font-[family-name:var(--font-display)] text-base font-bold text-sheet">
             {{ userInitial() }}
           </div>
           <div class="min-w-0 flex-1">
-            <div class="text-sm font-semibold text-white truncate">{{ currentUser()?.name }}</div>
-            <div class="text-xs text-zinc-500 truncate">{{ currentUser()?.email }}</div>
+            <div class="truncate text-sm font-semibold">{{ currentUser()?.name }}</div>
+            <div class="truncate text-xs text-muted">{{ currentUser()?.email }}</div>
           </div>
-          <button type="button" (click)="logout()" class="rounded-lg p-2 text-zinc-500 hover:bg-bg-card hover:text-white transition" aria-label="Déconnexion" title="Déconnexion">
-            <svg lucideLogOut class="w-4 h-4"></svg>
+          <button type="button" (click)="logout()" class="p-2 text-muted transition hover:bg-paper-2 hover:text-press" aria-label="Déconnexion" title="Déconnexion">
+            <svg lucideLogOut class="h-4 w-4"></svg>
           </button>
         </div>
       </div>
     </aside>
 
     <!-- Contenu -->
-    <main class="flex-1 min-w-0 h-full overflow-hidden">
+    <main class="h-full min-w-0 flex-1 overflow-hidden">
       <router-outlet />
     </main>
   </div>
